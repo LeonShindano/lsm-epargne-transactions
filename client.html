@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSM - Espace client</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">LSM</div>
+      <div>
+        <strong>LSM Épargne</strong>
+        <small>&amp; Transactions</small>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">&#9638;</span><span>Tableau de bord</span>
+      </button>
+      <button class="nav-item" data-view="payment">
+        <span class="nav-icon">&#8593;</span><span>Paiement en ligne</span>
+      </button>
+      <button class="nav-item" data-view="physical">
+        <span class="nav-icon">&#36;</span><span>Paiement physique</span>
+      </button>
+      <button class="nav-item" data-view="withdrawal">
+        <span class="nav-icon">&#8595;</span><span>Retraits</span>
+      </button>
+      <button class="nav-item" data-view="history">
+        <span class="nav-icon">&#9776;</span><span>Historique</span>
+      </button>
+      <a class="nav-item" href="index.html">
+        <span class="nav-icon">&#8962;</span><span>Site vitrine</span>
+      </a>
+    </nav>
+    <div class="prototype-note">
+      <span class="status-dot"></span>
+      <div><strong>Mode prototype</strong><small>Simulations locales</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu">&#9776;</button>
+      <div>
+        <p class="eyebrow">Bienvenue,</p>
+        <h1 id="pageTitle">Tableau de bord</h1>
+      </div>
+      <div class="profile">
+        <button class="icon-button" title="Notifications">&#128276;</button>
+        <button class="secondary-button admin-switch" id="adminSwitch">Administration</button>
+        <div class="avatar">JM</div>
+        <div class="profile-name"><strong>Jean Mukendi</strong><small>Client</small></div>
+      </div>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="dashboard-grid">
+        <article class="balance-card">
+          <div class="balance-head">
+            <div><small>Solde disponible</small><h2 id="balanceValue">125 000 FC</h2></div>
+            <span class="live-badge"><i></i> En direct</span>
+          </div>
+          <div class="balance-actions">
+            <button class="primary-button" data-go="payment">Faire un versement</button>
+            <button class="secondary-button" data-go="withdrawal">Demander un retrait</button>
+          </div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-head"><h3>Ce mois-ci</h3><span>Décembre 2026</span></div>
+          <div class="summary-values">
+            <div><small>Versements</small><strong id="monthDeposits">0 FC</strong></div>
+            <div><small>Retraits</small><strong id="monthWithdrawals">0 FC</strong></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">MES CARTES</p><h2>Cartes d'épargne</h2></div>
+        <button class="text-button" data-go="history">Voir l'historique &#8594;</button>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <section id="payment" class="view">
+      <div class="form-layout">
+        <article class="panel payment-panel">
+          <p class="eyebrow">VERSEMENT EN LIGNE</p>
+          <h2>Nouveau paiement</h2>
+          <form id="paymentForm">
+            <label>Carte d'épargne
+              <select id="paymentCard" required></select>
+            </label>
+            <label>Montant (FC)
+              <input type="number" id="paymentAmount" min="100" step="100" placeholder="Ex. 5 000" required>
+            </label>
+            <fieldset>
+              <legend>Choisir un opérateur</legend>
+              <div class="operator-grid">
+                <label class="operator"><input type="radio" name="operator" value="Orange Money" required><span class="operator-logo orange"><b>74</b></span><strong>Orange Money</strong></label>
+                <label class="operator"><input type="radio" name="operator" value="M-Pesa"><span class="operator-logo mpesa">M-Pesa</span><strong>M-Pesa</strong></label>
+                <label class="operator"><input type="radio" name="operator" value="Airtel Money"><span class="operator-logo airtel">airtel</span><strong>Airtel Money</strong></label>
+                <label class="operator"><input type="radio" name="operator" value="AfriMoney"><span class="operator-logo afri">A</span><strong>AfriMoney</strong></label>
+              </div>
+            </fieldset>
+            <label>Numéro de téléphone
+              <input type="tel" id="paymentPhone" placeholder="+243 000 000 000" required>
+            </label>
+            <button type="submit" class="primary-button full">Confirmer la demande</button>
+          </form>
+        </article>
+        <aside class="panel security-panel">
+          <div class="shield">&#9733;</div>
+          <h3>Paiement sécurisé</h3>
+          <p>Votre demande reste <strong>en attente</strong> jusqu'à confirmation du prestataire.</p>
+          <ul>
+            <li>Vérification automatique</li>
+            <li>Référence conservée</li>
+            <li>Reçu numérique</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="physical" class="view">
+      <div class="form-layout">
+        <article class="panel">
+          <p class="eyebrow">CABINE</p><h2>Nouveau versement physique</h2>
+          <form id="physicalForm">
+            <label>Client<select id="physicalClient"><option>Jean Mukendi</option><option>Marie Kabongo</option></select></label>
+            <label>Carte d'épargne<select id="physicalCard" required></select></label>
+            <label>Montant reçu (FC)<input type="number" id="physicalAmount" min="100" step="100" required></label>
+            <label>Jour à cocher<input type="date" id="physicalDay" required></label>
+            <button type="submit" class="primary-button full">Confirmer le versement</button>
+          </form>
+        </article>
+        <aside class="panel agent-info">
+          <p class="eyebrow">AGENT CABINE</p><h3>Validation immédiate</h3>
+          <p>Ce mode enregistre directement un versement confirmé reçu en espèces.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="withdrawal" class="view">
+      <div class="form-layout">
+        <article class="panel">
+          <p class="eyebrow">NOUVELLE DEMANDE</p><h2>Retrait</h2>
+          <form id="withdrawalForm">
+            <fieldset>
+              <legend>Destination</legend>
+              <div class="destination-grid">
+                <label><input type="radio" name="destination" value="Cabine" checked><span>&#127970;</span><strong>Cabine</strong></label>
+                <label><input type="radio" name="destination" value="Mobile Money"><span>&#128241;</span><strong>Mobile Money</strong></label>
+              </div>
+            </fieldset>
+            <label>Carte source<select id="withdrawalCard" required></select></label>
+            <label id="withdrawNetworkWrap" hidden>Réseau
+              <select id="withdrawNetwork"><option>Orange Money</option><option>M-Pesa</option><option>Airtel Money</option><option>AfriMoney</option></select>
+            </label>
+            <label>Montant (FC)<input type="number" id="withdrawalAmount" min="100" step="100" required></label>
+            <button type="submit" class="primary-button full">Soumettre la demande</button>
+          </form>
+        </article>
+        <aside class="panel security-panel">
+          <p class="eyebrow">SOLDE DISPONIBLE</p><h3 id="withdrawBalance">125 000 FC</h3>
+          <p>Le montant demandé doit être disponible sur la carte sélectionnée.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="history" class="view">
+      <div class="panel history-panel">
+        <div class="history-head"><div><p class="eyebrow">JOURNAL DES OPÉRATIONS</p><h2>Historique des paiements</h2></div><button class="secondary-button" id="exportButton">Exporter</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>N° transaction</th><th>Date</th><th>Client</th><th>Carte</th><th>Montant</th><th>Moyen</th><th>Opérateur</th><th>Statut</th><th>Reçu</th></tr></thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="view admin-view">
+      <header class="admin-header">
+        <div class="brand">
+          <div class="brand-mark">LSM</div>
+          <div><strong>LSM Épargne</strong><small>Administration · Prototype</small></div>
+        </div>
+        <div class="admin-header-actions">
+          <a class="admin-public-link" href="index.html">Visiter le site</a>
+          <button class="secondary-button" id="clientReturn">&#8592; Retour à l'espace client</button>
+        </div>
+      </header>
+      <div class="admin-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">GESTION DE LA PLATEFORME</p><h2>Vue d'administration</h2></div>
+          <span class="demo-label">Données de démonstration</span>
+        </div>
+        <div class="admin-stats">
+          <article class="summary-card"><small>Clients enregistrés</small><strong>2</strong><span>Comptes de démonstration</span></article>
+          <article class="summary-card"><small>Opérations</small><strong id="adminTransactionCount">0</strong><span>Tous statuts confondus</span></article>
+          <article class="summary-card"><small>Versements confirmés</small><strong id="adminDepositTotal">0 FC</strong><span>Total enregistré</span></article>
+          <article class="summary-card"><small>En attente</small><strong id="adminPendingCount">0</strong><span>À vérifier</span></article>
+        </div>
+        <div class="admin-lower">
+          <article class="panel">
+            <p class="eyebrow">COMPTES CLIENTS · DÉMO</p>
+            <h3>Clients</h3>
+            <div class="client-row"><div class="avatar">JM</div><div><strong>Jean Mukendi</strong><small>Client · jean.mukendi@example.cd</small></div><span class="status status-confirmed">Actif</span></div>
+            <div class="client-row"><div class="avatar">MK</div><div><strong>Marie Kabongo</strong><small>Client · marie.kabongo@example.cd</small></div><span class="status status-confirmed">Actif</span></div>
+          </article>
+          <article class="panel">
+            <p class="eyebrow">AIDE</p><h3>Navigation</h3>
+            <p>Les opérations simulées dans l'espace client apparaissent ici automatiquement dans l'historique partagé de ce navigateur.</p>
+            <button class="primary-button" data-return-client>Retour à l'espace client</button>
+          </article>
+        </div>
+        <article class="panel site-control-panel">
+          <div class="site-control-heading">
+            <div><p class="eyebrow">CONTENU PUBLIC</p><h3>Contrôler le site vitrine</h3></div>
+            <a class="secondary-button preview-link" href="index.html" target="_blank" rel="noopener">Prévisualiser le site</a>
+          </div>
+          <p class="site-control-help">Modifiez le message d'accueil ou mettez la vitrine en maintenance. Les changements sont enregistrés dans ce navigateur.</p>
+          <form id="siteSettingsForm" class="site-settings-form">
+            <label>Titre principal
+              <textarea id="siteHeadline" rows="2" maxlength="120" required></textarea>
+            </label>
+            <label>Texte de présentation
+              <textarea id="siteIntro" rows="3" maxlength="300" required></textarea>
+            </label>
+            <label>Publication du site
+              <select id="sitePublication">
+                <option value="published">Site publié</option>
+                <option value="maintenance">En maintenance</option>
+              </select>
+            </label>
+            <button type="submit" class="primary-button">Enregistrer les changements</button>
+          </form>
+        </article>
+        <article class="panel history-panel admin-history">
+          <div class="history-head"><div><p class="eyebrow">SUIVI DES OPÉRATIONS</p><h2>Transactions clients</h2></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>N° transaction</th><th>Date</th><th>Client</th><th>Carte</th><th>Montant</th><th>Moyen</th><th>Opérateur</th><th>Statut</th></tr></thead>
+              <tbody id="adminRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
